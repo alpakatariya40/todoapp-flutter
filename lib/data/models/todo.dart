@@ -2,24 +2,24 @@ import 'package:hive/hive.dart';
 
 part 'todo.g.dart';
 
-@HiveType(typeId: 1)
-class Todo {
+@HiveType(typeId: 0)
+class Todo extends HiveObject {
   @HiveField(0)
-  String name;
+  late String title;
 
   @HiveField(1)
-  String description;
+  late bool isDone;
 
   @HiveField(2)
-  DateTime dateTime;
+  late DateTime dueDate;
 
   @HiveField(3)
-  bool isCompleted;
+  late String priority;
 
   Todo({
-    required this.name,
-    required this.description,
-    required this.dateTime,
-    this.isCompleted = false,
+    required this.title,
+    this.isDone = false,
+    required this.dueDate,
+    required this.priority,
   });
 }

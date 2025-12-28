@@ -8,7 +8,7 @@ part of 'todo.dart';
 
 class TodoAdapter extends TypeAdapter<Todo> {
   @override
-  final int typeId = 1;
+  final int typeId = 0;
 
   @override
   Todo read(BinaryReader reader) {
@@ -17,10 +17,10 @@ class TodoAdapter extends TypeAdapter<Todo> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return Todo(
-      name: fields[0] as String,
-      description: fields[1] as String,
-      dateTime: fields[2] as DateTime,
-      isCompleted: fields[3] as bool,
+      title: fields[0] as String,
+      isDone: fields[1] as bool,
+      dueDate: fields[2] as DateTime,
+      priority: fields[3] as String,
     );
   }
 
@@ -29,13 +29,13 @@ class TodoAdapter extends TypeAdapter<Todo> {
     writer
       ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.name)
+      ..write(obj.title)
       ..writeByte(1)
-      ..write(obj.description)
+      ..write(obj.isDone)
       ..writeByte(2)
-      ..write(obj.dateTime)
+      ..write(obj.dueDate)
       ..writeByte(3)
-      ..write(obj.isCompleted);
+      ..write(obj.priority);
   }
 
   @override
